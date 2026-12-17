@@ -1,0 +1,15 @@
+{% extends "chiffrement/base.html" %}
+{% block contenu %}
+<h2>Le chiffrement des bases de données</h2>
+{% if ok %}
+  <div class="alerte vert">✅ Connecté à PostgreSQL</div>
+{% else %}
+  <div class="alerte rouge">❌ Base non connectée : <span class="mono">docker compose up -d</span></div>
+{% endif %}
+<div class="tuiles">
+  <a class="tuile" href="/disque/">💽 Lecture du disque</a>
+  <a class="tuile" href="/cle/">🔑 Fuite de la clé</a>
+  <a class="tuile" href="/application/">🛡️ Chiffrement applicatif</a>
+  <a class="tuile" href="/performances/">⏱️ Performances</a>
+</div>
+{% endblock %}

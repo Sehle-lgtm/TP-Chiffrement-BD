@@ -1,0 +1,63 @@
+{% extends "chiffrement/base.html" %}
+{% block contenu %}
+<h2>🛡️ Chiffrement applicatif</h2>
+
+<div class="carte" style="margin-top:22px">
+  <form method="post" class="formulaire">{% csrf_token %}
+    <b>➕ Patient :</b>
+    <input name="nom" placeholder="Nom" required>
+    <input name="cin" placeholder="CIN" style="width:110px">
+    <select name="diagnostic">{% for d in diagnostics %}<option>{{ d }}</option>{% endfor %}</select>
+    <button class="principal" name="action" value="ajouter">Ajouter</button>
+  </form>
+  <form method="post" style="margin-top:6px">{% csrf_token %}
+    <button name="action" value="reinitialiser" style="width:auto;font-size:13px">Réinitialiser</button>
+  </form>
+</div>
+
+<div class="onglets">
+  <a href="?onglet=admin" class="{% if onglet == 'admin' %}actif{% endif %}">👁️ Administrateur</a>
+  <a href="?onglet=app" class="{% if onglet == 'app' %}actif{% endif %}">🔓 Application</a>
+  <a href="?onglet=recherche" class="{% if onglet == 'recherche' %}actif{% endif %}">🔎 Recherche</a>
+  <a href="?onglet=attaque" class="{% if onglet == 'attaque' %}actif{% endif %}">⚠️ Attaque</a>
+</div>
+
+{% if onglet == 'admin' %}
+  <table><tr><th>nom</th><th>cin</th><th>diagnostic (chiffré)</th></tr>
+  {% for n, c, d in vue_admin %}<tr><td>{{ n }}</td><td>{{ c }}</td><td class="mono">{{ d }}</td></tr>{% endfor %}</table>
+
+{% elif onglet == 'app' %}
+  <table><tr><th>nom</th><th>cin</th><th>diagnostic</th></tr>
+  {% for n, c, d in vue_app %}<tr><td>{{ n }}</td><td>{{ c }}</td><td>{{ d }}</td></tr>{% endfor %}</table>
+
+{% elif onglet == 'recherche' %}
+  <form method="post" class="formulaire">{% csrf_token %}
+    Diagnostic :
+    <select name="cible">{% for d in diagnostics %}<option {% if recherche.cible == d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select>
+    <button class="principal" name="action" value="rechercher">Rechercher</button>
+  </form>
+  {% if recherche %}
+  <div class="grille" style="margin-top:16px">
+    <div class="carte">
+      <div>AES-GCM (aléatoire)</div>
+      <div class="chiffre-cle">{{ recherche.aleatoire }} résultat(s)</div>
+    </div>
+    <div class="carte">
+      <div>HMAC (déterministe)</div>
+      <div class="chiffre-cle" style="color:#0F9D8A">{{ recherche.trouves|length }} résultat(s)</div>
+      {% if recherche.trouves %}<div style="font-size:14px;color:#555">{{ recherche.trouves|join:", " }}</div>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+{% elif onglet == 'attaque' %}
+  <div class="carte">
+  {% for f in frequences %}
+    <div class="barre-ligne">
+      <span class="etiquette mono">{{ f.valeur }}</span>
+      <div class="piste"><div class="barre" style="width:{{ f.pct }}%;background:{% if f.max %}#D64545{% else %}#8A96A3{% endif %}">{{ f.nb }}</div></div>
+    </div>
+  {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

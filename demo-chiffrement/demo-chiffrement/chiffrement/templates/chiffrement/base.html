@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiffrement des bases de données</title>
+<style>
+  :root { --navy:#0E1B2C; --teal:#0F9D8A; --teal-clair:#7FD1C3; --rouge:#D64545; --ambre:#E89B2D;
+          --gris:#8A96A3; --fond:#EEF2F5; --texte:#1B2430; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Calibri, Arial, sans-serif; color:var(--texte); background:#fff; display:flex; min-height:100vh; }
+  nav { width:250px; background:var(--navy); color:#fff; padding:28px 18px; flex-shrink:0; }
+  nav h1 { font-size:19px; margin:0 0 24px; } nav p { color:var(--gris); font-size:13px; margin:0 0 24px; }
+  nav a { display:block; color:#d9e3ea; text-decoration:none; padding:10px 12px; border-radius:8px; margin-bottom:4px; font-size:15px; }
+  nav a:hover { background:#1b2c42; } nav a.actif { background:var(--teal); color:#fff; font-weight:600; }
+  main { flex:1; padding:36px 48px; max-width:1200px; }
+  h2 { font-family:Cambria, Georgia, serif; font-size:32px; margin:0 0 8px; color:var(--navy); }
+  h3 { font-size:18px; margin:22px 0 10px; color:var(--navy); }
+  .intro { color:#3d4a57; font-size:16px; margin-bottom:22px; }
+  .grille { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .carte { background:var(--fond); border-radius:12px; padding:18px 20px; }
+  button, .bouton { background:#fff; border:1px solid #c9d3db; color:var(--navy); padding:10px 16px; border-radius:8px;
+           font-size:15px; cursor:pointer; width:100%; margin:6px 0; font-family:inherit; }
+  button:hover { border-color:var(--teal); color:var(--teal); }
+  button.principal { background:var(--teal); color:#fff; border-color:var(--teal); width:auto; }
+  button.principal:hover { background:#0c8574; color:#fff; }
+  table { border-collapse:collapse; width:100%; font-size:14px; margin:8px 0; background:#fff; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:8px 10px; font-weight:600; }
+  td { padding:7px 10px; border-bottom:1px solid #e3e8ec; }
+  td.mono, .mono { font-family:Consolas, "Courier New", monospace; }
+  pre.terminal { background:var(--navy); color:#e6e6e6; padding:14px 16px; border-radius:10px; font-size:13.5px;
+                 font-family:Consolas, "Courier New", monospace; white-space:pre-wrap; word-break:break-all; margin:8px 0; }
+  .alerte { padding:12px 16px; border-radius:10px; margin:10px 0; font-size:15px; }
+  .rouge { background:#fdecec; color:#9b2c2c; } .vert { background:#e6f6f3; color:#0b6b5e; }
+  .bleu { background:#e9f1f8; color:#24557a; } .orange { background:#fdf3e4; color:#8a5a12; }
+  input, select { padding:9px 10px; border:1px solid #c9d3db; border-radius:8px; font-size:15px; font-family:inherit; }
+  .onglets { display:flex; gap:6px; border-bottom:2px solid #e3e8ec; margin:24px 0 14px; }
+  .onglets a { padding:10px 14px; text-decoration:none; color:#3d4a57; border-bottom:3px solid transparent; margin-bottom:-2px; }
+  .onglets a.actif { color:var(--teal); border-color:var(--teal); font-weight:600; }
+  .barre-ligne { display:flex; align-items:center; gap:12px; margin:8px 0; }
+  .barre-ligne .etiquette { width:170px; font-size:14px; flex-shrink:0; }
+  .piste { flex:1; } .valeur { width:80px; font-size:14px; flex-shrink:0; }
+  .barre { height:28px; border-radius:6px; color:#fff; font-size:13px; font-weight:600; display:flex; align-items:center; padding-left:8px; min-width:28px; }
+  .tuiles { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px; }
+  .tuile { background:var(--fond); border-radius:12px; padding:26px; text-decoration:none; color:var(--navy); font-size:20px; font-weight:600; }
+  .tuile:hover { background:#e1ebf1; }
+  .chiffre-cle { font-family:Cambria, Georgia, serif; font-size:40px; font-weight:700; color:var(--rouge); }
+  .formulaire { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .formulaire button { width:auto; }
+</style>
+</head>
+<body>
+<nav>
+  <h1>🔐 Chiffrement des BD</h1>
+  <a href="/" class="{% if page == 'accueil' %}actif{% endif %}">🏠 Accueil</a>
+  <a href="/disque/" class="{% if page == 'disque' %}actif{% endif %}">💽 Lecture du disque</a>
+  <a href="/cle/" class="{% if page == 'cle' %}actif{% endif %}">🔑 Fuite de la clé</a>
+  <a href="/application/" class="{% if page == 'application' %}actif{% endif %}">🛡️ Chiffrement applicatif</a>
+  <a href="/performances/" class="{% if page == 'performances' %}actif{% endif %}">⏱️ Performances</a>
+</nav>
+<main>
+{% block contenu %}{% endblock %}
+</main>
+</body>
+</html>

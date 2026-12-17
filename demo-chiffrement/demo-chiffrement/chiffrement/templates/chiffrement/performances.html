@@ -1,0 +1,25 @@
+{% extends "chiffrement/base.html" %}
+{% block contenu %}
+<h2>⏱️ Performances</h2>
+
+<form method="post" class="formulaire" style="margin-top:22px">{% csrf_token %}
+  Lignes :
+  <select name="n">{% for c in choix %}<option value="{{ c }}" {% if c == n %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <button class="principal">Lancer la mesure</button>
+</form>
+
+{% if resultats %}
+<div class="grille" style="margin-top:20px">
+  {% for r in resultats %}
+  <div class="carte">
+    <div style="font-weight:600">{{ r.titre }}</div>
+    <div class="chiffre-cle">× {{ r.facteur }}</div>
+    <div class="barre-ligne"><span class="etiquette" style="width:130px">Sans chiffrement</span>
+      <div class="piste"><div class="barre" style="width:{{ r.pct_clair }}%;background:#0F9D8A"></div></div><span class="valeur">{{ r.clair }} ms</span></div>
+    <div class="barre-ligne"><span class="etiquette" style="width:130px">Avec chiffrement</span>
+      <div class="piste"><div class="barre" style="width:{{ r.pct_chiffre }}%;background:#D64545"></div></div><span class="valeur">{{ r.chiffre }} ms</span></div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

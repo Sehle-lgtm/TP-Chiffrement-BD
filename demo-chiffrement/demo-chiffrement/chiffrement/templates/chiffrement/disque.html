@@ -1,0 +1,38 @@
+{% extends "chiffrement/base.html" %}
+{% block contenu %}
+<h2>💽 Lecture du disque</h2>
+
+<form method="post">{% csrf_token %}
+<div class="carte formulaire" style="margin-top:22px">
+  <b>🔎 Mots à chercher sur le disque :</b>
+  <input name="mots" value="{{ mots }}" style="flex:1;min-width:260px">
+</div>
+<div class="grille" style="margin-top:18px">
+  <div class="carte">
+    <h3 style="margin-top:0;color:#D64545">Avant le chiffrement</h3>
+      <button name="action" value="creer">1. Créer la table des patients en clair</button>
+      <button name="action" value="lire">2. Lire le disque</button>
+    {% if clair %}
+      <table><tr><th>nom</th><th>cin</th><th>diagnostic</th></tr>
+      {% for n, c, d in clair %}<tr><td>{{ n }}</td><td>{{ c }}</td><td>{{ d }}</td></tr>{% endfor %}</table>
+    {% endif %}
+    {% if avant is not None %}
+      <pre class="terminal">{{ avant|default:"(aucun résultat)" }}</pre>
+    {% endif %}
+  </div>
+
+  <div class="carte">
+    <h3 style="margin-top:0;color:#0F9D8A">Après pgcrypto</h3>
+      <button name="action" value="chiffrer">3. Chiffrer la colonne diagnostic (pgcrypto)</button>
+      <button name="action" value="relire">4. Relire le disque</button>
+    {% if chiffre %}
+      <table><tr><th>nom</th><th>cin</th><th>diagnostic</th></tr>
+      {% for n, c, d in chiffre %}<tr><td>{{ n }}</td><td>{{ c }}</td><td class="mono">{{ d }}</td></tr>{% endfor %}</table>
+    {% endif %}
+    {% if apres is not None %}
+      <pre class="terminal">{{ apres|default:"(aucun résultat)" }}</pre>
+    {% endif %}
+  </div>
+</div>
+</form>
+{% endblock %}

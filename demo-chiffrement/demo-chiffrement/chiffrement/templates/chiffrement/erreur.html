@@ -1,0 +1,6 @@
+{% extends "chiffrement/base.html" %}
+{% block contenu %}
+<h2>Base de données injoignable</h2>
+<div class="alerte rouge">Ouvrez Docker Desktop, puis lancez : <span class="mono">docker compose up -d</span>, puis <span class="mono">python manage.py migrate</span>, et rechargez la page.</div>
+<p class="mono" style="color:#8A96A3">{{ erreur }}</p>
+{% endblock %}

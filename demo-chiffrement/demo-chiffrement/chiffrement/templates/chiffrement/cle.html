@@ -1,0 +1,30 @@
+{% extends "chiffrement/base.html" %}
+{% block contenu %}
+<h2>🔑 Fuite de la clé</h2>
+
+<div class="grille" style="margin-top:22px">
+  <div class="carte">
+    <h3 style="margin-top:0">Déchiffrer avec une clé</h3>
+    <form method="post" class="formulaire">{% csrf_token %}
+      <input name="cle" value="{{ cle_saisie }}" style="flex:1">
+      <button class="principal" name="action" value="dechiffrer">Déchiffrer</button>
+    </form>
+    {% if avertissement %}<div class="alerte orange">{{ avertissement }}</div>{% endif %}
+    {% if dechiffre %}
+      <table><tr><th>nom</th><th>diagnostic</th></tr>
+      {% for n, d in dechiffre %}<tr><td>{{ n }}</td><td>{{ d }}</td></tr>{% endfor %}</table>
+    {% endif %}
+    {% if mauvaise_cle %}<div class="alerte rouge">❌ {{ mauvaise_cle }}</div>{% endif %}
+  </div>
+
+  <div class="carte">
+    <h3 style="margin-top:0">Journaux du serveur</h3>
+    <form method="post">{% csrf_token %}
+      <button class="principal" name="action" value="journaux" style="width:100%">Chercher la clé dans les journaux</button>
+    </form>
+    {% if journaux %}
+      <pre class="terminal">{{ journaux }}</pre>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
